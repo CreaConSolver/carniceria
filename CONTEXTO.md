@@ -4,7 +4,7 @@ Documento para continuar el trabajo en otra conversación de Claude. Estado a 19
 
 ## 1. Qué es y para quién
 - App de control para la carnicería del cuñado de Cristian (Vigo). Un solo empleado en mostrador. Cada venta queda registrada (peso, precio, forma de pago). El administrador ve informes, stock, pedidos y cierres de caja.
-- Es una PWA estática, sin servidor: https://fcris37.github.io/carniceria/ (repo `FCris37/carniceria`, rama `main`, GitHub Pages).
+- Es una PWA estática, sin servidor: https://carniceria.creaconsolver.com (repo `CreaConSolver/carniceria`, rama `main`; Coolify la publica sola en cada push. Ya no se usan GitHub Pages ni `FCris37/carniceria`).
 - **Los datos se guardan en el navegador de cada dispositivo (localStorage). No se comparten entre PC, tablet y móvil.** La nube (Supabase) es la siguiente fase y aún no existe.
 - Dispositivos de prueba: tablet BQ Aquaris M10 (Android 5.1, Chrome 46) y el PC del cuñado. También abre en móvil, aunque no está optimizada para pantalla pequeña.
 - Cristian habla español y prefiere respuestas directas y concisas.
@@ -13,11 +13,11 @@ Documento para continuar el trabajo en otra conversación de Claude. Estado a 19
 - En el repo, `index.html` en la raíz es el resultado **compilado** (ES5 + CSS compatible con Chrome 46). No se edita a mano.
 - El código fuente moderno está en `fuente/index.html`, el CSS compatible en `fuente/compat.css` y el script de compilación en `fuente/build.py`.
 - `build.py` hace: sustituye el CSS por `compat.css` (sin variables CSS, grid ni gap, porque Chrome 46 no los soporta), reescribe unas pocas funciones (`Intl`, `toLocale…`), añade polyfills, pasa el JS por Babel (preset-env, chrome 38) con regenerator-runtime y compila también `sw.js`.
-- Las rutas de `build.py` están escritas para el entorno anterior (`/home/claude/carniceria-pwa/index.html` como origen, `/home/claude/carniceria-repo/` como salida, `/tmp/legacy/compat.css`, `/tmp/babel` con `@babel/core`, `@babel/cli`, `@babel/preset-env` y `regenerator-runtime`). Hay que ajustarlas al nuevo entorno.
+- `build.py` usa rutas relativas al repo: lee `fuente/` y escribe `index.html` y `sw.js` en la raíz. Herramientas en `fuente/package.json` (`npm install` dentro de `fuente/`). Pasos en `fuente/README.md`.
 - **Regla importante:** todo CSS nuevo hay que añadirlo en **dos sitios**: el `<style>` de `fuente/index.html` y `fuente/compat.css`. El compilado usa solo `compat.css`. No usar variables CSS, grid ni `gap` en el compat.
 - El patrón `(async function(){` lo usa `build.py` para insertar polyfills. En el resto del código se escribe `async function (){` (con espacio) para no confundirlo.
 - Comprobar siempre ES5 con `acorn` (`ecmaVersion: 5`) y probar con Playwright en un servidor local (`python3 -m http.server`), bloqueando las rutas de Google Fonts.
-- Despliegue: `git add -A && git commit && git push origin main`. Después, recargar con Ctrl+F5.
+- Despliegue: `git add -A && git commit && git push origin main`; Coolify publica en https://carniceria.creaconsolver.com. Después, recargar con Ctrl+F5.
 
 ## 3. Datos (adaptador local sobre localStorage `carniceria.datos.v1`)
 - Colecciones: `products`, `sales`, `refunds`, `closings`, `moves`, `orders`, `reviews`, `clients`, `invoices`, `settings` (doc `biz` con los datos del negocio).

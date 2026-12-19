@@ -1,10 +1,15 @@
-import re, subprocess, json, os
-SRC='/home/claude/carniceria-pwa/index.html'
-OUT='/home/claude/carniceria-repo/index.html'
+import re, subprocess, json, os, tempfile
+# Rutas relativas al repo: lee de fuente/ y escribe el compilado en la raíz.
+FUENTE=os.path.dirname(os.path.abspath(__file__))
+RAIZ=os.path.dirname(FUENTE)
+SRC=os.path.join(FUENTE,'index.html')
+OUT=os.path.join(RAIZ,'index.html')
+TMP=tempfile.mkdtemp(prefix='carniceria-build-')
+NM=os.path.join(FUENTE,'node_modules')
 s=open(SRC,encoding='utf-8').read()
 
 # 1. CSS: sustituir por la versión compatible
-css=open('/tmp/legacy/compat.css',encoding='utf-8').read()
+css=open(os.path.join(FUENTE,'compat.css'),encoding='utf-8').read()
 s,n=re.subn(r'<style>.*?</style>','<style>\n'+css.replace('\\','\\\\')+'</style>',s,count=1,flags=re.S)
 assert n==1
 
@@ -54,20 +59,20 @@ poly="""(function(){
 })();
 """
 rep("(async function(){",poly+"(async function(){")
-open('/tmp/legacy/app.src.js','w',encoding='utf-8').write(js)
+open(os.path.join(TMP,'app.src.js'),'w',encoding='utf-8').write(js)
 
 # 3. Babel -> ES5
-cfg={"presets":[["@babel/preset-env",{"targets":{"chrome":"38"}}]],"sourceType":"script","compact":False}
-json.dump(cfg,open('/tmp/babel/babel.config.json','w'))
+cfg={"presets":[[os.path.join(NM,"@babel","preset-env"),{"targets":{"chrome":"38"}}]],"sourceType":"script","compact":False}
+json.dump(cfg,open(os.path.join(TMP,'babel.config.json'),'w'))
 def babel(inp,outp):
-    r=subprocess.run(['/tmp/babel/node_modules/.bin/babel',inp,'-o',outp,'--config-file','/tmp/babel/babel.config.json'],capture_output=True,text=True,cwd='/tmp/babel')
+    r=subprocess.run([os.path.join(NM,'.bin','babel'),inp,'-o',outp,'--config-file',os.path.join(TMP,'babel.config.json')],capture_output=True,text=True,cwd=FUENTE)
     assert r.returncode==0,r.stderr
-babel('/tmp/legacy/app.src.js','/tmp/legacy/app.es5.js')
-es5=open('/tmp/legacy/app.es5.js',encoding='utf-8').read()
-rt=open('/tmp/babel/node_modules/regenerator-runtime/runtime.js',encoding='utf-8').read()
+babel(os.path.join(TMP,'app.src.js'),os.path.join(TMP,'app.es5.js'))
+es5=open(os.path.join(TMP,'app.es5.js'),encoding='utf-8').read()
+rt=open(os.path.join(NM,'regenerator-runtime','runtime.js'),encoding='utf-8').read()
 assert '</script' not in es5.lower() and '</script' not in rt.lower()
 full=rt+"\n"+es5
-open('/tmp/legacy/full.js','w',encoding='utf-8').write(full)
+open(os.path.join(TMP,'full.js'),'w',encoding='utf-8').write(full)
 s=s[:m.start(1)]+"\n"+full.replace('\\','\\\\')+"\n"+s[m.end(1):]
 # reemplazo seguro (sin interpretar escapes)
 s2=open(SRC,encoding='utf-8').read()
@@ -76,5 +81,5 @@ final=s2[:a.start()]+'<style>\n'+css+'</style>'+s2[a.end():b.start()]+'<script>\
 open(OUT,'w',encoding='utf-8').write(final)
 
 # sw.js
-babel('/home/claude/carniceria-pwa/sw.js','/home/claude/carniceria-repo/sw.js')
+babel(os.path.join(FUENTE,'sw.js'),os.path.join(RAIZ,'sw.js'))
 print('built',len(final),'bytes')
