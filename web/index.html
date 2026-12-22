@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Bocado de la Reina (boceto)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rojo:#c5281c;--negro:#1c1614;--gris:#5d5552;--linea:#1c161426;--falta:#ffe07a;
+--rotulo:Rye,"Rockwell","Georgia",serif;--texto:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--negro);font:17px/1.55 var(--texto);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--rotulo);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
+.negro :focus-visible,footer :focus-visible{outline-color:#fff}
+.b{padding:clamp(52px,8vw,104px) max(5vw,18px,calc(50vw - 620px))}
+.negro{background:var(--negro);color:#fff}
+.rojo{background:var(--rojo);color:#fff}
+.intro{margin-top:14px;font-size:18px}
+.falta{background:var(--falta);color:var(--negro);padding:1px 7px;border-radius:3px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.aviso{background:var(--falta);color:var(--negro);padding:8px max(5vw,18px);text-align:center;font-size:14px;line-height:1.4}
+.aviso p{max-width:none}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:11px 20px;border:2px solid var(--negro);border-radius:6px;background:#fff;color:var(--negro);font:700 16px/1.2 var(--texto);text-decoration:none;cursor:pointer}
+.bt:hover{background:var(--negro);color:#fff}
+.bt.p{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.bt.p:hover{background:#a01d13;border-color:#a01d13}
+.bt svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--negro);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px max(5vw,18px,calc(50vw - 620px))}
+header img{height:52px;width:auto}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+nav a:hover{color:var(--rojo)}
+header .bt{min-height:44px;padding:8px 16px}
+@media(max-width:860px){nav{display:none}}
+
+.portada{padding:clamp(28px,5vw,56px) max(5vw,18px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.portada img{width:min(88%,560px,max(300px,56vh))}
+.portada h1{font-size:clamp(30px,4.4vw,50px);margin-top:clamp(20px,3vw,34px)}
+.botones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.lema{background:var(--rojo);color:#fff;text-align:center;padding:20px max(5vw,18px);font-size:18px;font-weight:600}
+.lema p{max-width:none;text-wrap:balance}
+@media(max-width:700px){.botones{width:100%}.botones .bt{flex:1 1 40%;padding-inline:10px}.botones .p{flex-basis:100%}}
+
+.lista{list-style:none;margin:36px 0 0;padding:0;border-top:3px solid var(--negro)}
+.lista li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px 32px;align-items:center;padding:22px 0;border-bottom:1px solid var(--linea)}
+.lista h3{font-size:clamp(28px,3.6vw,40px);color:var(--rojo)}
+.cortes{display:flex;flex-wrap:wrap;gap:8px}
+.corte{min-height:44px;padding:8px 15px;border:1.5px solid var(--negro);border-radius:6px;background:#fff;color:var(--negro);font:600 16px/1.2 var(--texto);cursor:pointer}
+.corte::after{content:"+";margin-left:9px;color:var(--rojo);font-weight:700}
+.corte:hover{background:#f6eceb}
+.corte[aria-pressed=true]{background:var(--negro);color:#fff}
+.corte[aria-pressed=true]::after{content:"✓";color:#fff}
+@media(max-width:700px){.lista li{grid-template-columns:minmax(0,1fr)}}
+
+.encargo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.pasos{margin:28px 0;padding:0;list-style:none}
+.pasos li{padding:15px 0;border-top:1px solid #ffffff40}
+.pasos b{display:block;font-size:19px}
+.papel{background:#fff;color:var(--negro);padding:clamp(20px,3vw,36px);border-radius:4px}
+.papel h3{font-size:27px;margin-bottom:16px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) 128px 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed #1c161459}
+.fila span{font-weight:600}
+input,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857b77;border-radius:5px;background:#fff;color:var(--negro);font:16px/1.4 var(--texto)}
+textarea{min-height:76px;resize:vertical}
+.fila button{width:44px;height:44px;border:0;background:none;font-size:25px;line-height:1;color:var(--rojo);cursor:pointer}
+label{display:block;font-weight:600;font-size:15px;margin-top:14px}
+label input,label textarea{margin-top:4px;font-weight:400}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.papel .bt{width:100%;margin-top:20px}
+.papel small{display:block;margin-top:12px;font-size:14px;line-height:1.45}
+fieldset{border:0;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:4px}
+fieldset label{display:flex;align-items:center;gap:9px;margin:0;min-height:48px;padding:8px 12px;border:1.5px solid #857b77;border-radius:5px;font-size:16px;cursor:pointer}
+fieldset label:has(:checked){border-color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo)}
+fieldset input{width:20px;min-height:20px;height:20px;margin:0!important;accent-color:var(--rojo)}
+[hidden]{display:none!important}
+.vacio{padding:16px;border:1.5px dashed #857b77;border-radius:5px;color:var(--gris)}
+@media(max-width:860px){.encargo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.fila{grid-template-columns:minmax(0,1fr) 104px 40px}.dos{grid-template-columns:minmax(0,1fr)}}
+
+.carteles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:40px}
+.cartel{position:relative;border:4px solid var(--rojo);border-radius:8px;padding:28px 24px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:34px}
+.cartel::after{content:"";position:absolute;left:50%;bottom:-38px;width:10px;height:34px;margin-left:-5px;background:var(--negro);clip-path:polygon(0 0,100% 0,50% 100%)}
+.cartel h3{font-size:28px}
+.cartel ul{margin:0;padding-left:20px}
+.precio+p{margin-top:-8px;font-weight:600}
+.precio{font-family:var(--rotulo);font-size:clamp(38px,4vw,50px);line-height:1;color:var(--rojo);margin-top:auto}
+@media(max-width:860px){.carteles{grid-template-columns:minmax(0,1fr)}}
+
+.casa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,72px);align-items:center}
+.fotos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fotos img{width:100%;aspect-ratio:.86;object-fit:contain;padding:14px;border-radius:4px;background:#fff}
+.fotos img:first-child{background:var(--negro)}
+.porque{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.porque b{display:block;font-size:18px}
+@media(max-width:860px){.casa{grid-template-columns:minmax(0,1fr)}}
+
+.donde{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);margin-top:36px}
+.mapa{background:var(--negro);color:#fff;min-height:340px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;border-radius:4px}
+.mapa>svg{width:84px;height:104px;margin-bottom:auto}
+.mapa h3{font-size:28px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--linea)}
+dl div:first-child{border-top:3px solid var(--negro)}
+dt{font-weight:600}dd{margin:0;text-align:right;white-space:pre-line}
+@media(max-width:860px){.donde{grid-template-columns:minmax(0,1fr)}}
+
+.opina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px)}
+.opina h2{font-size:clamp(28px,3.6vw,38px)}
+.opina p{margin:14px 0 18px}
+.redes{list-style:none;margin:0;padding:0}
+.redes li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea);font-weight:600}
+@media(max-width:700px){.opina{grid-template-columns:minmax(0,1fr)}}
+#cambiar{background:var(--falta)}
+#cambiar h2{font-size:clamp(26px,3.4vw,36px)}
+#cambiar ul{columns:2 380px;column-gap:48px;padding-left:20px;margin:24px 0 0}
+#cambiar li{break-inside:avoid;padding-bottom:10px}
+#opiniones{border-top:3px solid var(--negro)}
+
+footer .b{padding-block:44px 100px}
+footer h2{font-size:28px}
+footer p{margin-top:10px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+details{border-bottom:1px solid #ffffff40}
+details p{margin:0 0 16px}
+.legal{margin-top:26px}
+
+.mio{position:fixed;right:18px;bottom:18px;z-index:6;border-color:#fff!important;box-shadow:0 4px 14px #0005}
+.mio[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:82px;z-index:7;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--falta);color:var(--negro);padding:12px 18px;border-radius:6px;font-weight:600;box-shadow:0 4px 14px #0005}
+#toast:empty{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso"><p>Boceto de prueba con teléfono, horario y precios inventados. <a href="#cambiar">Ver la lista</a></p></div>
+
+<header>
+  <a href="#inicio" aria-label="Volver al inicio"><img src="img/logo.svg" alt="Carnicería El Bocado de la Reina" width="64" height="52"></a>
+  <nav aria-label="Secciones">
+    <a href="#productos">Productos</a><a href="#encargos">Encargos</a><a href="#ofertas">Ofertas</a><a href="#nosotros">Quiénes somos</a><a href="#donde">Dónde estamos</a>
+  </nav>
+  <a class="bt p" href="#encargos">Hacer un encargo</a>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+    <img src="img/logo.svg" alt="Carnicería El Bocado de la Reina" width="914" height="748">
+    <h1>Del mostrador a tu mesa</h1>
+    <div class="botones">
+      <a class="bt p" data-ir="whatsapp" href="#encargos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.3 8.3 0 1 1 8.300 18.800z"/><path d="M9 9c0 3.200 2.800 6 6 6"/></svg>WhatsApp</a>
+      <a class="bt" data-ir="telefono" href="#donde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
+      <a class="bt" data-ir="direccion" href="#donde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Cómo llegar</a>
+    </div>
+</section>
+<div class="lema"><p>Carnicería en el Mercado de Bouzas, en Vigo. Recoge en el puesto o te lo llevamos a casa.</p></div>
+
+<section class="b" id="productos">
+  <h2>Qué tenemos en el mostrador</h2>
+  <p class="intro">Toca los cortes que quieras y se añaden a tu encargo.</p>
+  <ul class="lista" id="lista"></ul>
+</section>
+
+<section class="b negro" id="encargos">
+  <div class="encargo">
+    <div>
+      <h2>Encárgalo y te lo preparamos</h2>
+      <ol class="pasos">
+        <li><b>Elige los cortes</b>Pon la cantidad y cómo los quieres.</li>
+        <li><b>Envíalo por WhatsApp</b>El mensaje se escribe solo.</li>
+        <li><b>Recógelo o recíbelo en casa</b>Te confirmamos el encargo y pagas al recibirlo.</li>
+      </ol>
+      <p>Repartimos en Bouzas y alrededores. Pregúntanos si llegamos a tu calle.</p>
+    </div>
+    <form class="papel" id="form">
+      <h3>Tu encargo</h3>
+      <div id="pedido"></div>
+      <label>Cómo lo quieres<textarea id="nota" placeholder="Por ejemplo: filetes finos, picada dos veces…"></textarea></label>
+      <fieldset><legend>Entrega</legend>
+        <label><input type="radio" name="entrega" id="recogida" checked>Lo recojo</label>
+        <label><input type="radio" name="entrega" id="reparto">A domicilio</label>
+      </fieldset>
+      <label id="casa" hidden>Dirección de entrega<input id="calle" autocomplete="street-address"></label>
+      <div class="dos">
+        <label>Tu nombre<input id="nombre" autocomplete="given-name"></label>
+        <label>Para qué día<input id="dia" type="date"></label>
+      </div>
+      <button class="bt p">Enviar por WhatsApp</button>
+      <small id="sinnumero">Aún no está vuestro número: al probarlo eliges tú a quién enviarlo.</small>
+      <small id="manual" hidden></small>
+    </form>
+  </div>
+</section>
+
+<section class="b" id="ofertas">
+  <h2>Ofertas y packs</h2>
+  <p class="intro">Se encargan con un día de antelación.</p>
+  <div class="carteles">
+    <article class="cartel"><h3>Pack de la semana</h3><p>Un surtido para toda la familia que cambia cada semana.</p><ul><li>1 kg de filetes de ternera</li><li>1 kg de carne picada</li><li>1 pollo entero</li><li>6 hamburguesas</li></ul><div class="precio">35 €</div><p>para cuatro personas</p></article>
+    <article class="cartel"><h3>Pack barbacoa</h3><p>Todo lo que va a la parrilla, calculado por número de personas.</p><ul><li>Costillas de cerdo</li><li>Chorizos y morcillas</li><li>Secreto</li><li>Pinchos morunos</li></ul><div class="precio">12 €</div><p>por persona</p></article>
+    <article class="cartel"><h3>Encargos de Navidad</h3><p>Asados y piezas especiales, reservados con tiempo para las fiestas.</p><ul><li>Paletilla de cordero</li><li>Solomillo de ternera</li><li>Pollo relleno</li><li>Chuletón</li></ul><div class="precio">A medida</div><p>precio según las piezas</p></article>
+  </div>
+</section>
+
+<section class="b rojo" id="nosotros">
+  <div class="casa">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p class="intro">Somos una carnicería de barrio, de las de preguntar qué vas a cocinar antes de coger el cuchillo. Estamos en el Mercado de Bouzas, junto a la gente que viene a la compra todos los días.</p>
+      <ul class="porque">
+        <li><b>Cortamos al momento</b>Al grosor que nos pidas, delante de ti.</li>
+        <li><b>Carne de cerca</b>Trabajamos con ganaderos de Galicia.</li>
+        <li><b>Preparados propios</b>Hamburguesas y albóndigas hechas en el puesto.</li>
+        <li><b>Te aconsejamos</b>Qué corte va mejor y cómo hacerlo.</li>
+      </ul>
+    </div>
+    <div class="fotos">
+      <img src="img/entrecot.svg" alt="Ilustración de un entrecot">
+      <img src="img/tomahawk.svg" alt="Ilustración de un chuletón de palo">
+    </div>
+  </div>
+</section>
+
+<section class="b" id="donde">
+  <h2>Dónde estamos</h2>
+  <div class="donde">
+    <div class="mapa">
+      <svg viewBox="0 0 84 104" aria-hidden="true"><path d="M42 102S80 66 80 40a38 38 0 0 0-76 0c0 26 38 62 38 62z" fill="#c5281c"/><circle cx="42" cy="40" r="15" fill="#fff"/></svg>
+      <h3>Carnicería El Bocado de la Reina</h3>
+      <p data-dato="direccion"></p>
+      <a class="bt" data-ir="direccion" href="#donde">Cómo llegar</a>
+    </div>
+    <dl id="horario"></dl>
+  </div>
+</section>
+
+<section class="b" id="opiniones">
+  <div class="opina">
+    <div>
+      <h2>Reseñas de Google</h2>
+      <p>Aquí irán las opiniones reales de vuestros clientes, con un botón para dejar la suya.</p>
+      <span class="falta">Falta el enlace a vuestra ficha de Google</span>
+    </div>
+    <div>
+      <h2>Síguenos</h2>
+      <ul class="redes" id="redes" style="margin-top:14px"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="b" id="cambiar">
+  <h2>Antes de publicar, hay que cambiar esto</h2>
+  <p class="intro">Esta lista es solo para vosotros y desaparecerá de la web. De momento, son seguros el nombre, la dirección y que hay reparto y recogida.</p>
+  <ul>
+    <li><b>Teléfono y WhatsApp:</b> 986 00 00 00 es inventado y el botón de llamar no marca.</li>
+    <li><b>Horario:</b> inventado.</li>
+    <li><b>Productos:</b> todos los cortes de la lista son de ejemplo.</li>
+    <li><b>Packs:</b> inventados el contenido, los precios y el día de antelación.</li>
+    <li><b>Reparto:</b> inventados la zona y que se paga al recibirlo.</li>
+    <li><b>Quiénes somos:</b> inventados el texto y los cuatro puntos, también lo de los ganaderos de Galicia.</li>
+    <li><b>Fotos:</b> son dibujos; irán las vuestras.</li>
+    <li><b>Eslogan y logo:</b> provisionales.</li>
+    <li><b>Reseñas, redes y textos legales:</b> sin rellenar, porque ahí no conviene inventar.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="negro">
+  <div class="b">
+    <h2>Carnicería El Bocado de la Reina</h2>
+    <p>Teléfono: <span data-dato="telefono"></span></p>
+    <div class="legal">
+      <details><summary>Aviso legal</summary><p><span class="falta">Faltan el nombre del titular, el NIF, el domicilio y un correo</span></p></details>
+      <details><summary>Política de privacidad</summary><p><span class="falta">Se redacta con los datos del titular</span></p></details>
+      <details><summary>Cookies</summary><p><span class="falta">Se redacta al decidir si hay mapa de Google o estadísticas</span></p></details>
+    </div>
+  </div>
+</footer>
+
+<a class="bt p mio" id="mio" href="#encargos" hidden></a>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// DATOS DE LA TIENDA: el teléfono y el horario son de ejemplo.
+const DATOS = {
+  whatsapp: '',   // con prefijo y sin espacios, p. ej. 34 + número
+  telefono: '986 00 00 00',
+  telefonoDeEjemplo: true,   // al poner el de verdad, cambiar a false
+  direccion: 'Covadonga, 1 (Mercado de Bouzas), 36208 Vigo (Pontevedra)',
+  horario: { 'Lunes a viernes':'9:00–14:30\n17:00–20:00', Sábado:'8:00–15:00', Domingo:'Cerrado' },
+  redes: { Instagram:'', Facebook:'', TikTok:'' }   // enlaces completos
+};
+const PRODUCTOS = {
+  Ternera: ['Chuletón','Entrecot','Solomillo','Filetes','Carne para guisar','Carne picada'],
+  Cerdo: ['Lomo','Secreto','Presa','Costillas','Panceta'],
+  Pollo: ['Pollo entero','Pechuga','Muslos','Alitas'],
+  Cordero: ['Chuletillas','Pierna','Paletilla','Cuello'],
+  Embutidos: ['Chorizo','Salchichón','Morcilla','Longaniza'],
+  Preparados: ['Hamburguesas','Albóndigas','Pinchos morunos','Pollo relleno']
+};
+const FALTA = { whatsapp:'Falta el número de WhatsApp', telefono:'El teléfono es de ejemplo', direccion:'Falta la dirección' };
+
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
+const falta = t => el('span', { className:'falta', textContent:t });
+let pedido = [];   // [{corte, cant}]
+let reloj, enEncargos = false;
+const toast = t => { $('toast').textContent = t; clearTimeout(reloj); reloj = setTimeout(() => $('toast').textContent = '', 3000); };
+
+for (const [grupo, cortes] of Object.entries(PRODUCTOS)) {
+  $('lista').append(el('li', {}, el('h3', { textContent:grupo }), el('div', { className:'cortes' }, ...cortes.map(c => {
+    const b = el('button', { type:'button', className:'corte', textContent:c });
+    b.dataset.corte = `${c} (${grupo.toLowerCase()})`;
+    b.onclick = () => {
+      const i = pedido.findIndex(p => p.corte === b.dataset.corte);
+      if (i < 0) pedido.push({ corte:b.dataset.corte, cant:'' }); else pedido.splice(i, 1);
+      pinta();
+    };
+    return b;
+  }))));
+}
+
+function pinta() {
+  for (const b of document.querySelectorAll('.corte')) b.setAttribute('aria-pressed', pedido.some(p => p.corte === b.dataset.corte));
+  $('pedido').replaceChildren(...(pedido.length ? pedido.map((p, i) => {
+    const cant = el('input', { id:'cant' + i, value:p.cant, placeholder:'Cantidad', ariaLabel:'Cantidad de ' + p.corte });
+    cant.oninput = () => { p.cant = cant.value; guarda(); };
+    const quita = el('button', { type:'button', textContent:'×', ariaLabel:'Quitar ' + p.corte });
+    quita.onclick = () => { pedido.splice(i, 1); pinta(); };
+    return el('div', { className:'fila' }, el('span', { textContent:p.corte }), cant, quita);
+  }) : [el('p', { className:'vacio' }, 'Todavía no has elegido nada. ', el('a', { href:'#productos', textContent:'Ver los productos' }))]));
+  $('mio').hidden = !pedido.length || enEncargos;
+  $('mio').textContent = `Ver mi encargo (${pedido.length})`;
+  guarda();
+}
+
+const estado = () => ({ pedido, nota:$('nota').value, nombre:$('nombre').value, dia:$('dia').value, calle:$('calle').value, reparto:$('reparto').checked });
+const guarda = () => { try { sessionStorage.setItem('encargo', JSON.stringify(estado())); } catch {} };
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (!pedido.length && !$('nota').value.trim()) return toast('Elige algún corte o escribe lo que quieres');
+  if ($('reparto').checked && !$('calle').value.trim()) { $('calle').focus(); return toast('Falta la dirección de entrega'); }
+  const [a, m, d] = $('dia').value.split('-').map(Number);
+  const texto = ['Hola, quiero hacer un encargo:',
+    ...pedido.map(p => `- ${p.corte}${p.cant.trim() ? ': ' + p.cant.trim() : ''}`),
+    $('nota').value.trim() && 'Cómo lo quiero: ' + $('nota').value.trim(),
+    $('reparto').checked ? 'Entrega a domicilio en ' + $('calle').value.trim() : 'Lo recojo en el puesto',
+    a && 'Para el ' + new Date(a, m - 1, d).toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long' }),
+    $('nombre').value.trim() && 'A nombre de ' + $('nombre').value.trim()].filter(Boolean).join('\n');
+  const enlace = el('a', { href:`https://wa.me/${DATOS.whatsapp}?text=${encodeURIComponent(texto)}`, target:'_blank', rel:'noopener', textContent:'Ábrelo desde aquí' });
+  $('manual').hidden = false;
+  $('manual').replaceChildren('¿No se ha abierto WhatsApp? ', enlace, '.');
+  enlace.click();
+};
+
+for (const a of document.querySelectorAll('[data-ir]')) {
+  const k = a.dataset.ir, v = k === 'telefono' && DATOS.telefonoDeEjemplo ? '' : DATOS[k];
+  if (v) a.href = { whatsapp:`https://wa.me/${v}`, telefono:`tel:${v.replace(/\s/g, '')}`, direccion:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v)}` }[k];
+  else a.addEventListener('click', () => toast(FALTA[k]));
+}
+for (const s of document.querySelectorAll('[data-dato]')) s.replaceChildren(DATOS[s.dataset.dato] || falta(FALTA[s.dataset.dato]));
+$('sinnumero').hidden = !!DATOS.whatsapp;
+const fila = (t, v, aviso) => el('div', {}, el('dt', { textContent:t }), el('dd', {}, v || falta(aviso)));
+$('horario').append(...Object.entries(DATOS.horario).map(([d, h]) => fila(d, h, 'Horario pendiente')), fila('Teléfono', DATOS.telefono, 'Pendiente'));
+$('redes').append(...Object.entries(DATOS.redes).map(([n, u]) => el('li', {}, u ? el('a', { href:u, textContent:n }) : n, u ? '' : falta('Por crear'))));
+
+// El botón flotante se esconde cuando el encargo ya está a la vista.
+const mira = new IntersectionObserver(([e]) => { enEncargos = e.isIntersecting; $('mio').hidden = !pedido.length || enEncargos; });
+mira.observe($('encargos'));
+
+const hoy = new Date();
+$('dia').min = [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
+for (const k of ['nota', 'nombre', 'dia', 'calle']) $(k).addEventListener('input', guarda);
+for (const k of ['recogida', 'reparto']) $(k).onchange = () => { $('casa').hidden = !$('reparto').checked; guarda(); };
+const arranca = d => { if (d?.pedido) { pedido = d.pedido; for (const k of ['nota', 'nombre', 'dia', 'calle']) $(k).value = d[k] || ''; $('reparto').checked = !!d.reparto; $('casa').hidden = !d.reparto; } pinta(); };
+try { arranca(JSON.parse(sessionStorage.getItem('encargo'))); } catch { arranca(); }
+}
+</script>
+</body>
+</html>
