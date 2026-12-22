@@ -18,6 +18,7 @@ Documento para continuar el trabajo en otra conversación de Claude. Estado a 19
 - El patrón `(async function(){` lo usa `build.py` para insertar polyfills. En el resto del código se escribe `async function (){` (con espacio) para no confundirlo.
 - Comprobar siempre ES5 con `acorn` (`ecmaVersion: 5`) y probar con Playwright en un servidor local (`python3 -m http.server`), bloqueando las rutas de Google Fonts.
 - Despliegue: `git add -A && git commit && git push origin main`; Coolify publica en https://carniceria.creaconsolver.com. Después, recargar con Ctrl+F5.
+- **Web pública (boceto):** carpeta `web/`, publicada en https://carniceria.creaconsolver.com/web/. Es HTML suelto, no se compila y no depende de la app. Lleva `noindex` y datos inventados (la lista está al final de la propia página).
 
 ## 3. Datos (adaptador local sobre localStorage `carniceria.datos.v1`)
 - Colecciones: `products`, `sales`, `refunds`, `closings`, `moves`, `orders`, `reviews`, `clients`, `invoices`, `settings` (doc `biz` con los datos del negocio).
